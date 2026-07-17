@@ -45,7 +45,7 @@ def jogadorJoga():
             velha[l][c]="X"
             quemJoga=1
             jogadas+=1
-        except:
+        except (ValueError, IndexError):
             print("Linha ou coluna inválida")
             os.system('pause') 
 

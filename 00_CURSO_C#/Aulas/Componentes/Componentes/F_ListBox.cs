@@ -50,7 +50,7 @@ namespace Componentes
                 lb_Carros.DataSource = null;
                 lb_Carros.DataSource = carros;
             }
-            catch
+            catch (ArgumentOutOfRangeException)
             {
                 MessageBox.Show("Não existe carro na lista.");
             }

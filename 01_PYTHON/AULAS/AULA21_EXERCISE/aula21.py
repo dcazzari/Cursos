@@ -52,7 +52,7 @@ def Informacoes():
     n=input("Informe o carro.....:")
     try:
         carros[int(n)].Info()
-    except:
+    except (ValueError, IndexError):
         print("Carro não localizado na base")
     os.system('pause')    
 
@@ -61,7 +61,7 @@ def ExcluirCarro():
     n=input("Informe o carro.....:")
     try:
         del carros[int(n)]
-    except:
+    except (ValueError, IndexError):
         print("Carro não localizado na base")
     os.system('pause')    
 
@@ -72,7 +72,7 @@ def LigarCarro():
     try:
         carros[int(n)].Ligar()
         print("Carro Ligado")
-    except:
+    except (ValueError, IndexError):
         print("Carro não localizado na base")
     os.system('pause')    
 
@@ -80,9 +80,9 @@ def DesligarCarro():
     os.system('cls')
     n=input("Informe o carro.....:")
     try:
-        carros[int(n)].DEsligar()
+        carros[int(n)].Desligar()
         print("Carro Desigado")
-    except:
+    except (ValueError, IndexError):
         print("Carro não localizado na base")
     os.system('pause')   
 
