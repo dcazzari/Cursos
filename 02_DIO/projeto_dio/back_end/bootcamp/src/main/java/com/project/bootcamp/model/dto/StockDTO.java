@@ -1,13 +1,14 @@
 package com.project.bootcamp.model.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.project.bootcamp.model.StockData;
 
 import javax.validation.constraints.DecimalMin;
 import javax.validation.constraints.Digits;
 import javax.validation.constraints.NotNull;
 import java.time.LocalDate;
 
-public class StockDTO {
+public class StockDTO implements StockData {
 
     private Long id;
 

@@ -28,26 +28,14 @@ public class StockService {
 
     @Transactional
     public StockDTO save(StockDTO dto) {
-
-        Optional<Stock> optionalStock = repository.findByNameAndDate(dto.getName(), dto.getDate());
-        if (optionalStock.isPresent()){
-            throw new BusinessException(MessageUtils.STOCK_ALREADY_EXISTS);
-        }
-
-        Stock stock = mapper.toEntity(dto);
-        repository.save(stock);
-        return mapper.toDto(stock);
+        validateUnique(repository.findByNameAndDate(dto.getName(), dto.getDate()));
+        return persist(dto);
     }
 
     @Transactional
     public StockDTO update(StockDTO dto) {
-        Optional<Stock> optionalStock = repository.findByStockUpdate(dto.getName(), dto.getDate(), dto.getId());
-        if (optionalStock.isPresent()){
-            throw new BusinessException(MessageUtils.STOCK_ALREADY_EXISTS);
-        }
-        Stock stock = mapper.toEntity(dto);
-        repository.save(stock);
-        return mapper.toDto(stock);
+        validateUnique(repository.findByStockUpdate(dto.getName(), dto.getDate(), dto.getId()));
+        return persist(dto);
     }
 
     @Transactional(readOnly = true)
@@ -73,5 +61,17 @@ public class StockService {
     public List<StockDTO> findByToday() {
     return repository.findByToday(LocalDate.now()).map(mapper::toDto).orElseThrow(NotFoundException::new);
 
+    }
+
+    private void validateUnique(Optional<Stock> optionalStock) {
+        if (optionalStock.isPresent()) {
+            throw new BusinessException(MessageUtils.STOCK_ALREADY_EXISTS);
+        }
+    }
+
+    private StockDTO persist(StockDTO dto) {
+        Stock stock = mapper.toEntity(dto);
+        repository.save(stock);
+        return mapper.toDto(stock);
     }
 }
