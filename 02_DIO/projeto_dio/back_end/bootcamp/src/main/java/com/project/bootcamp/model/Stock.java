@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "tb_stock")
 
-public class Stock {
+public class Stock implements StockData {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
